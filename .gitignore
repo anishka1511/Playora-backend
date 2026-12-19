@@ -1,0 +1,17 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Maven
+target/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+src/main/resources/application.properties
+
+# Logs
+*.log
