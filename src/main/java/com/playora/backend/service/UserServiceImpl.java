@@ -5,9 +5,11 @@ import com.playora.backend.dao.UserDAO;
 import com.playora.backend.entity.Role;
 import com.playora.backend.entity.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 
+@Service
 public class UserServiceImpl implements UserService{
 
 
