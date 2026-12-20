@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
-import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 @Entity
@@ -40,20 +40,22 @@ public class User {
 
     }
 
-    public User(String name, String password, String email, String phone) {
+    public User(String name, String password, String email,
+                String phone, Role role) {
+
         this.name = name;
         this.password = password;
         this.email = email;
         this.phone = phone;
+        this.roles = new HashSet<>();
+        this.createdAt= LocalDateTime.now();
+        this.roles.add(Objects.requireNonNull(role));
     }
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getName() {
         return name;
@@ -99,9 +101,9 @@ public class User {
         return roles;
     }
 
-    public void setRoles(Set<Role> roles) {
-        this.roles = (roles == null) ? new HashSet<>() : roles;
-    }
+//    public void setRoles(Set<Role> roles) {
+//        this.roles = (roles == null) ? new HashSet<>() : roles;
+//    }
 
     @Override
     public String toString() {
