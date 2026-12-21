@@ -15,3 +15,6 @@ src/main/resources/application.properties
 
 # Logs
 *.log
+
+backend.env
+!backend.env.example
