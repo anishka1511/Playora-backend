@@ -30,7 +30,7 @@ public class UserServiceImpl implements UserService{
     public void registerUser(String name, String email, String roleName, String password, String phone) {
 
 
-        if(userDAO.findByEmail(email)!=null){
+        if(!userDAO.findByEmail(email).isEmpty()){
             throw new IllegalArgumentException("Email already registered");
         }
 
@@ -52,6 +52,27 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public User getUserById(Long id) {
-        return null;
+        User user = userDAO.getUserById(id);
+
+        if (user == null) {
+            throw new IllegalArgumentException("User not found with id: " + id);
+        }
+
+        return user;
+    }
+
+    @Override
+    public User authenticateUser(String email, String password) {
+        User user = userDAO.findByEmail(email)
+                .stream()
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Invalid email or password"));
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new IllegalArgumentException("Invalid email or password");
+        }
+
+        return user;
     }
 }
