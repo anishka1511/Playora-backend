@@ -80,6 +80,7 @@ public class VenueServiceImpl implements VenueService {
     }
 
     @Override
+    @Transactional
     public void deleteVenueById(Long id) {
         Venue venue= venueDAO.findVenueById(id);
 
