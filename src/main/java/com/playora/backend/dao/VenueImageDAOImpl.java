@@ -60,4 +60,22 @@ public class VenueImageDAOImpl implements VenueImageDAO{
 
 
     }
+
+    @Override
+    public VenueImage findImageByIdAndVenue(Long imageId, Long venueId) {
+       TypedQuery<VenueImage> query= entityManager.createQuery(
+                       "SELECT VenueImage vi "+
+                               "WHERE vi.venue.id =:id AND vi.id=:imageId ",
+               VenueImage.class);
+
+
+               query.setParameter("id", venueId);
+               query.setParameter("imageId", imageId);
+
+               List<VenueImage> images= query.getResultList();
+               if(images.isEmpty()){
+                   return null;
+               }
+               return  images.getFirst();
+    }
 }

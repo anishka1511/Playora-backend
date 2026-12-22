@@ -1,5 +1,6 @@
 package com.playora.backend.dao;
 
+import com.playora.backend.entity.Venue;
 import com.playora.backend.entity.VenueImage;
 
 import java.util.List;
@@ -12,6 +13,8 @@ public interface VenueImageDAO {
     void deleteImageById(Long imageId);
 
     void setPrimaryImage(Long venueId, Long imageId);
+
+    VenueImage findImageByIdAndVenue(Long imageId, Long venueId);
 
 
 }
