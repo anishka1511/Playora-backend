@@ -58,5 +58,6 @@ public class VenueImageDAOImpl implements VenueImageDAO{
                 .setParameter("id", venueId)
                 .executeUpdate();
 
+
     }
 }

@@ -55,7 +55,7 @@ public class UserServiceImpl implements UserService{
         User user = userDAO.getUserById(id);
 
         if (user == null) {
-            throw new IllegalArgumentException("User not found with id: " + id);
+            throw new IllegalArgumentException("User not found");
         }
 
         return user;
