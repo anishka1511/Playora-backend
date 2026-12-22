@@ -19,6 +19,12 @@ public class Venue {
     @JoinColumn(name="owner_id", nullable = false)
     private User owner;
 
+    @OneToMany(
+            mappedBy = "venue",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<Space>spaces= new ArrayList<>();
 
     @OneToMany(
             mappedBy = "venue",
